@@ -25,15 +25,31 @@ if (form) {
  if (selected === 'Screen repair' && Array.from(displayField.options).some(option => option.value === displayChoice)) displayField.value = displayChoice;
  syncDisplayPreference();
  field.addEventListener('change', syncDisplayPreference);
- form.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
+ const requestDetails = () => {
   const data = new FormData(form);
   const subject = `Repair quote: ${data.get('device')}`;
   const body = [`Hi Joe, I’d like a repair quote.`, '', `Name: ${data.get('name')}`, `Email: ${data.get('email')}`, `Phone: ${data.get('phone') || 'Not provided'}`, `Device: ${data.get('device')}`, `Repair: ${data.get('service')}`, ...(data.get('service') === 'Screen repair' ? [`Display preference: ${data.get('display')}`] : []), '', 'What’s happening:', data.get('issue')].join('\n');
+  return {subject, body};
+ };
+ form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  const {subject, body} = requestDetails();
   const mailto = `mailto:joe@joestechrepair.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   window.location.href = mailto;
   document.getElementById('form-status').textContent = 'Your email app should open with your repair details. Send the email there to contact Joe. Nothing has been submitted through this website. If no draft opens, use the email address or text number on this page.';
+ });
+ const copy = document.getElementById('copy-request');
+ if (copy) copy.addEventListener('click', async () => {
+  if (!form.reportValidity()) return;
+  const {subject, body} = requestDetails();
+  const status = document.getElementById('form-status');
+  try {
+   await navigator.clipboard.writeText(`${subject}\n\n${body}`);
+   status.textContent = 'Request copied. Paste it into a text or email to Joe. Nothing has been sent.';
+  } catch {
+   status.textContent = 'Copying is unavailable in this browser. Use Prepare my email, or send Joe a text using the details on this page.';
+  }
  });
 }
 

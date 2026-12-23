@@ -9,7 +9,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'frontend' / 'public'
 OUTPUT = ROOT / 'dist'
-PAGES = ('index.html', 'services.html', 'prices.html', 'about.html', 'contact.html', 'portfolio.html')
+PAGES = ('index.html', 'services.html', 'prices.html', 'about.html', 'contact.html', 'portfolio.html', 'teardown.html')
 
 class Page(HTMLParser):
     def __init__(self):

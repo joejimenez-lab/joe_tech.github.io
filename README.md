@@ -17,10 +17,10 @@ python3 scripts/build-repair.py
 node scripts/check-teardown-viewer.mjs
 ```
 
-The build validates the six site pages and packages their assets into `dist`. GitHub Pages publishes that build when changes are pushed to `main`.
+The build validates the seven site pages and packages their assets into `dist`. GitHub Pages publishes that build when changes are pushed to `main`.
 
-The contact form prepares an email for the customer to send. It does not require the older backend included in this repository.
+The contact form prepares an email or copies the repair request for the customer to send. It does not require the older backend included in this repository.
 
-The iPhone 12 teardown runs in the site’s own Three.js renderer with local geometry, textures, and decoder files. No embedded player or third-party viewer connection is used.
+The optional iPhone 12 teardown page runs in the site’s own Three.js renderer with local geometry, textures, and decoder files. No embedded player or third-party viewer connection is used.
 
 Model by Peter_D, licensed under CC BY 4.0; see `frontend/public/assets/models/IPHONE12-CREDITS.txt`. Original component geometry is preserved, with compact web textures and Meshopt compression. Three.js and Meshoptimizer licenses are included with the libraries.
