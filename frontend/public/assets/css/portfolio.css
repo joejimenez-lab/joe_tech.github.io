@@ -84,6 +84,11 @@ details p {font-size:.94rem;line-height:1.65;margin-bottom:.5rem}
 .role .org {margin:.2rem 0 .5rem;color:var(--forest);font-size:.9rem}
 .role>p:not(.org),.degree>p:not(.label) {color:var(--body);font-size:.96rem}
 .degree h4 {font-size:1.65rem;line-height:1.2;margin:.25rem 0}
+.skills {background:var(--pale);border-top:1px solid var(--line);padding-block:clamp(2.5rem,4.9vw,4.1rem)}
+.skills-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
+.skill-group {border-top:1px solid #a7b9a9;padding:1.2rem 0}
+.skill-group h3 {color:var(--forest);font-size:1rem;font-weight:650;margin-bottom:.5rem}
+.skill-group p {color:var(--body);font-size:.96rem;line-height:1.75}
 .contact {background:var(--ink);color:#fff}
 .contact-inner {display:grid;grid-template-columns:1fr auto;gap:3rem;padding-block:clamp(2.6rem,5.4vw,4.4rem);align-items:center}
 .contact .eyebrow {color:#c4d9be}
@@ -114,13 +119,14 @@ body.gallery-open {overflow:hidden}
 @media (max-width:700px) {
   .mast {grid-template-columns:1fr auto;gap:0 1rem;padding-top:.3rem}
   .shop-link {grid-column:2;grid-row:1}
-  nav {grid-column:1 / -1;grid-row:2;justify-content:start;gap:1.5rem;border-top:1px solid var(--line)}
+  nav {grid-column:1 / -1;grid-row:2;justify-content:space-between;gap:.7rem;border-top:1px solid var(--line)}
   nav a {min-height:44px}
   .hero {grid-template-columns:1fr;gap:1.7rem;padding-block:2.6rem 2rem}
   .intro-copy {max-width:54ch}
   .bench {max-width:36rem;width:100%}
   .bench-open img {aspect-ratio:1.9}
   .background-grid {grid-template-columns:1fr;gap:1.5rem}
+  .skills-grid {grid-template-columns:1fr;gap:0}
   .contact-inner {grid-template-columns:1fr;gap:1rem}
 }
 @media (max-width:560px) {
@@ -145,7 +151,7 @@ body.gallery-open {overflow:hidden}
 @media print {
   body {background:#fff;color:#000;font-size:10pt}
   header,.actions,.gallery-controls,.zoom-mark,.project .index,.footer a {display:none}
-  .hero,.background,.projects,.contact-inner {padding-block:1.5rem}
+  .hero,.background,.projects,.skills,.contact-inner {padding-block:1.5rem}
   .contact {background:white;color:#000}
   .contact .eyebrow,.contact-inner>div>p:not(.eyebrow) {color:inherit}
   .project,.role,.degree {break-inside:avoid}
