@@ -37,7 +37,7 @@
 
     <section id="work" class="projects" aria-labelledby="projects-title">
       <div class="frame">
-        <div class="section-top"><div><p class="eyebrow">Software</p><h2 id="projects-title">Selected projects</h2></div><a class="quiet-link" href="https://github.com/joejimenez-lab">GitHub profile <span class="out-arrow" aria-hidden="true"></span></a></div>
+        <div class="section-top"><div><p class="eyebrow">Software &amp; hardware</p><h2 id="projects-title">Selected projects</h2></div><a class="quiet-link" href="https://github.com/joejimenez-lab">GitHub profile <span class="out-arrow" aria-hidden="true"></span></a></div>
         <div class="project-list">
           <article class="project">
             <span class="index" aria-hidden="true">01</span>
@@ -46,22 +46,29 @@
               <details><summary>Simulation &amp; validation</summary><p>The controller confirms delivery only when it detects a parcel, verifies the door is closed, and checks that the lock is engaged. The scripted Webots tests recorded 60/60 correct scenarios and no false alarms in 45 non-tamper cases. A separate sensor-failure demonstration kept the box secured without falsely confirming delivery. This is simulation evidence, not a physical hardware claim.</p></details></div>
             <a class="source" href="https://github.com/joejimenez-lab/parcel-guard-webots" aria-label="View Parcel Guard source on GitHub">Source <span class="out-arrow" aria-hidden="true"></span></a>
           </article>
-          <article class="project">
+          <article class="project" id="esp32-lamp">
             <span class="index" aria-hidden="true">02</span>
+            <div class="project-title"><p class="label">Embedded systems &amp; IoT</p><h3>ESP32 Connected Message Lamp</h3></div>
+            <div class="project-info"><p>A Wi-Fi-connected lamp I built as a personal gift, with a small OLED display, RGB LEDs, and a physical acknowledgment button.</p>
+              <details><summary>Firmware &amp; interaction</summary><p>Arduino firmware running on the ESP32 receives selected messages from the Blynk mobile app over Wi-Fi, displays them on the OLED, and sets the LED color for each message. The recipient can acknowledge a message with the button. The device can run from a USB power bank.</p></details></div>
+            <span class="source">Personal build</span>
+          </article>
+          <article class="project">
+            <span class="index" aria-hidden="true">03</span>
             <div class="project-title"><p class="label">Network protocols</p><h3>Reliable data transfer over UDP</h3></div>
             <div class="project-info"><p>A Python protocol that gets data across even when packets go missing or arrive corrupted.</p>
               <details><summary>Implementation &amp; testing</summary><p>Alan Lam and I built a reliable layer with sequence numbers, acknowledgments, CRC checks, receiver buffering, and bounded retries. Deterministic tests exercise delay, loss, corruption, and failure cases.</p></details></div>
             <a class="source" href="https://github.com/joejimenez-lab/rdt-udp" aria-label="View reliable data transfer source on GitHub">Source <span class="out-arrow" aria-hidden="true"></span></a>
           </article>
           <article class="project">
-            <span class="index" aria-hidden="true">03</span>
+            <span class="index" aria-hidden="true">04</span>
             <div class="project-title"><p class="label">Operations software</p><h3>DispatchDesk</h3></div>
             <div class="project-info"><p>A dispatch workspace that keeps loads, drivers, payments, and documents together.</p>
               <details><summary>Architecture &amp; access</summary><p>The Next.js and TypeScript app uses Supabase and Postgres for authentication, row-level security, and private document storage. It also tracks brokers, maintenance, IFTA, and activity history.</p></details></div>
             <a class="source" href="https://github.com/joejimenez-lab/DispatchDesk" aria-label="View DispatchDesk source on GitHub">Source <span class="out-arrow" aria-hidden="true"></span></a>
           </article>
           <article class="project">
-            <span class="index" aria-hidden="true">04</span>
+            <span class="index" aria-hidden="true">05</span>
             <div class="project-title"><p class="label">Calendar tools</p><h3>Schedulify Class Sync</h3></div>
             <div class="project-info"><p>Turns a class schedule image or PDF into editable events you can import into your calendar.</p>
               <details><summary>Extraction &amp; review</summary><p>Gemini Vision extracts the schedule and Pydantic structures the results. You review the events and correct any mistakes before exporting an ICS file.</p></details></div>
