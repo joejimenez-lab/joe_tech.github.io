@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="Joe Jimenez is a computer engineer, graduate researcher at Cal State LA, and board-level repair technician. Explore his software projects, research, and experience.">
   <title>Joe Jimenez | Engineering portfolio</title>
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=3">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
   <script src="assets/js/portfolio.js" defer></script>
 </head>
 <body>
@@ -23,48 +23,29 @@
   <main id="main" tabindex="-1">
     <section class="frame hero" aria-labelledby="intro-title">
       <div class="intro">
-        <p class="eyebrow">Engineering portfolio / Los Angeles</p>
+        <p class="eyebrow"><span class="rule" aria-hidden="true"></span>Engineering portfolio</p>
         <h1 id="intro-title">Joe Jimenez<span>.</span></h1>
-        <p class="lede">Computer engineer &amp; graduate researcher</p>
+        <p class="lede">Computer engineer &amp; graduate researcher.</p>
         <p class="intro-copy">I build software, study wildfire spread at Cal State LA, and repair electronics down to the board. Ten years at the repair bench taught me to test an idea before I trust it.</p>
-        <div class="actions"><a class="btn primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="quiet-link" href="mailto:joejimenez367@gmail.com">Email me <span class="out-arrow" aria-hidden="true"></span></a></div>
+        <div class="actions"><a class="btn primary" href="#work">See my projects <span aria-hidden="true">↓</span></a><a class="quiet-link" href="mailto:joejimenez367@gmail.com">Email me <span class="out-arrow" aria-hidden="true"></span></a></div>
       </div>
-      <aside class="now" aria-label="At a glance">
-        <p class="eyebrow">At a glance</p>
-        <dl>
-          <div><dt>Work</dt><dd>Material Program Analyst<br><span>L3Harris Technologies · Co-op</span></dd></div>
-          <div><dt>Study</dt><dd>M.S. Computer Science<br><span>Cal State LA · Expected May 2027</span></dd></div>
-          <div><dt>Elsewhere</dt><dd class="profiles"><a href="https://github.com/joejimenez-lab">GitHub <span class="out-arrow" aria-hidden="true"></span></a><a href="https://linkedin.com/in/joeyahirjimenez">LinkedIn <span class="out-arrow" aria-hidden="true"></span></a></dd></div>
-        </dl>
-      </aside>
+      <figure class="bench">
+        <a class="bench-open" href="assets/images/hands-repair-full.webp" data-open-gallery aria-label="Open repair bench photos"><img src="assets/images/hands-repair-full.webp" width="2200" height="1467" fetchpriority="high" alt="A close-up of a screwdriver working on an open iPhone display assembly"><span class="zoom-mark" aria-hidden="true">⤢</span></a>
+        <figcaption><span>From my repair bench</span><a class="inline" href="assets/images/hands-repair-full.webp" data-open-gallery>View photos <span class="out-arrow" aria-hidden="true"></span></a></figcaption>
+      </figure>
     </section>
 
     <section id="work" class="projects" aria-labelledby="projects-title">
       <div class="frame">
         <div class="section-top"><div><p class="eyebrow">Software &amp; hardware</p><h2 id="projects-title">Selected projects</h2></div><a class="quiet-link" href="https://github.com/joejimenez-lab">GitHub profile <span class="out-arrow" aria-hidden="true"></span></a></div>
         <div class="project-list">
-          <article class="feature" aria-labelledby="parcel-title">
-            <div class="feature-intro">
-              <p class="eyebrow">01 / Robotics &amp; embedded systems</p>
-              <h3 id="parcel-title">Parcel Guard</h3>
-              <p>A smart delivery lockbox I designed and implemented in Webots with Python, sensor verification, one-time access codes, and tamper detection.</p>
-            </div>
-            <figure class="feature-visual">
-              <div class="shot-header"><span>Webots simulation</span><span>Project evidence</span></div>
-              <a class="feature-shot" href="assets/images/portfolio/parcel-guard-inside.jpg" aria-label="View the original Webots image of an open locker with a package"><img src="assets/images/portfolio/parcel-guard-inside.jpg" width="1920" height="1080" alt="Webots model of a gray delivery lockbox, with the door open and a parcel inside" fetchpriority="high"></a>
-              <figcaption><span>Actual simulation frame: parcel inside the locker.</span><a class="quiet-link" href="assets/images/portfolio/parcel-guard-closed.jpg">Closed view <span class="out-arrow" aria-hidden="true"></span></a></figcaption>
-            </figure>
-            <div class="feature-proof">
-              <div class="evidence" aria-label="Simulation test results">
-                <div><strong>60/60</strong><span>Scripted scenarios passed</span></div>
-                <div><strong>0/45</strong><span>False alarms in non-tamper tests</span></div>
-              </div>
-              <p class="feature-note">Simulation, not physical hardware. When sensors disagreed, the lock stayed secure without falsely confirming delivery.</p>
-              <details><summary>Simulation &amp; validation</summary><p>The controller confirms delivery only when it detects a parcel, verifies the door is closed, and checks that the lock is engaged. A separate sensor-failure demonstration kept the box secured without falsely confirming delivery.</p></details>
-              <a class="source" href="https://github.com/joejimenez-lab/parcel-guard-webots" aria-label="View Parcel Guard source on GitHub">View repository <span class="out-arrow" aria-hidden="true"></span></a>
-            </div>
+          <article class="project">
+            <span class="index" aria-hidden="true">01</span>
+            <div class="project-title"><p class="label">Robotics &amp; embedded systems</p><h3>Parcel Guard</h3></div>
+            <div class="project-info"><p>A smart delivery lockbox I designed and implemented in Webots with Python, sensor verification, one-time access codes, and tamper detection.</p>
+              <details><summary>Simulation &amp; validation</summary><p>The controller confirms delivery only when it detects a parcel, verifies the door is closed, and checks that the lock is engaged. The scripted Webots tests recorded 60/60 correct scenarios and no false alarms in 45 non-tamper cases. A separate sensor-failure demonstration kept the box secured without falsely confirming delivery. This is simulation evidence, not a physical hardware claim.</p></details></div>
+            <a class="source" href="https://github.com/joejimenez-lab/parcel-guard-webots" aria-label="View Parcel Guard source on GitHub">Source <span class="out-arrow" aria-hidden="true"></span></a>
           </article>
-          <h3 class="archive-title">More projects</h3>
           <article class="project" id="esp32-lamp">
             <span class="index" aria-hidden="true">02</span>
             <div class="project-title"><p class="label">Embedded systems &amp; IoT</p><h3>ESP32 Connected Message Lamp</h3></div>
@@ -111,10 +92,6 @@
           <h3 class="group-heading" id="education-title">Education</h3>
           <div class="degree"><p class="label">Expected May 2027</p><h4>M.S. Computer Science</h4><p>California State University, Los Angeles</p></div>
           <div class="degree"><p class="label">June 2025</p><h4>B.S. Computer Engineering</h4><p>University of California, Riverside</p></div>
-          <figure class="bench">
-            <a class="bench-open" href="assets/images/hands-repair-full.webp" data-open-gallery aria-label="Open repair bench photos"><img src="assets/images/hands-repair-full.webp" width="2200" height="1467" loading="lazy" alt="A close-up of a screwdriver working on an open iPhone display assembly"><span class="zoom-mark" aria-hidden="true">⤢</span></a>
-            <figcaption><span>From my repair bench</span><a class="inline" href="assets/images/hands-repair-full.webp" data-open-gallery>View photos <span class="out-arrow" aria-hidden="true"></span></a></figcaption>
-          </figure>
         </aside>
       </div>
     </section>
