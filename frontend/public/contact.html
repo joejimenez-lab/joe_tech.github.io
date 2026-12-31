@@ -1,81 +1,159 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14181d">
-<title>Contact Joe | Joe’s Tech Repair</title>
-<meta name="description" content="Call or text Joe at (626) 344-2562, email joe@joestechrepair.com, or message @joetechrepair about a repair in Baldwin Park.">
-<meta property="og:title" content="Contact Joe | Joe’s Tech Repair">
-<meta property="og:description" content="Call or text Joe at (626) 344-2562, email joe@joestechrepair.com, or message @joetechrepair about a repair in Baldwin Park.">
-<meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/repair.css?v=21">
-<script src="assets/js/repair.js?v=21" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Contact Joe | Joe’s Tech Repair</title>
+  <meta name="description" content="Get a quote for repairs, device cleaning or a custom PC build in Baldwin Park. Submit a request online or call (626) 344-2562.">
+  <meta property="og:title" content="Contact Joe | Joe’s Tech Repair">
+  <meta property="og:description" content="Get a quote for repairs, device cleaning or a custom PC build in Baldwin Park. Submit a request online or call (626) 344-2562.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://joetechrepair.com/assets/images/hands-repair-full.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/repair.css?v=25">
+  <script src="assets/js/repair.js?v=26" defer></script>
+  <link rel="stylesheet" href="assets/css/quote.css?v=26">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap nav-wrap">
-<a class="brand" href="index.html" aria-label="Joe’s Tech Repair">Joe’s Tech Repair</a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Main navigation"><a href="services.html">Services</a><a href="prices.html">Pricing</a><a href="about.html">About Joe</a><a href="portfolio.html">Portfolio</a><a href="contact.html" class="button nav-contact" aria-current="page">Get a quote</a></nav>
-</div></header>
-<main id="main"><section class="page-intro wrap"><h1>Contact Joe</h1>
-<p class="lead">Text, call, or send me a message on Instagram. Include your device model and what’s wrong if you’re asking for a repair quote.</p></section><section class="wrap contact-layout" id="booking"><div>
-<h2>Call or message me</h2>
-<div class="contact-options">
-<a class="contact-option" href="sms:+16263442562"><small>Text</small><span>(626) 344-2562</span></a><a class="contact-option" href="tel:+16263442562"><small>Call</small><span>(626) 344-2562</span></a><a class="contact-option" href="https://www.instagram.com/joetechrepair/" target="_blank" rel="noopener noreferrer"><small>Instagram</small><span>@joetechrepair</span></a><a class="contact-option" href="mailto:joe@joestechrepair.com"><small>Email</small><span>joe@joestechrepair.com</span></a>
-</div>
-<p class="contact-location">Baldwin Park, CA<br>Contact me before heading over so we can arrange a time.</p>
-</div>
-<form class="repair-form" id="repair-form">
-<h2>Email a repair request</h2>
-<p>Fill this out to open an email draft. Send it from your email app when you’re ready.</p>
-<div class="field-row">
-<div class="field">
-<label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required>
-</div>
-<div class="field">
-<label for="phone">Phone <span>(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
-</div>
-</div>
-<div class="field">
-<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
-</div>
-<div class="field">
-<label for="device">Device model</label><input id="device" name="device" placeholder="e.g. iPhone 13 or MacBook Air" maxlength="150" required>
-</div>
-<div class="field">
-<label for="service">What do you need help with?</label><select id="service" name="service" required><option value="">Choose a repair</option>
-<option>Screen repair</option>
-<option>Battery replacement</option>
-<option>Charging or diagnostics</option>
-<option>Computer repair</option>
-<option>Tablet repair</option>
-<option>Other device</option>
-<option>Not sure yet</option></select>
-</div>
-<div class="field" id="display-preference">
-<label for="display">Display preference <span>(for screen repairs)</span></label><select id="display" name="display"><option>Help me choose</option><option>Budget</option><option>Premium</option><option>Original Apple</option></select>
-</div>
-<div class="field">
-<label for="issue">What’s happening?</label><textarea id="issue" name="issue" placeholder="What stopped working? When did it start?" maxlength="2500" required></textarea>
-</div>
-<div class="form-actions"><button class="button" type="submit">Prepare my email <span aria-hidden="true">→</span></button><button class="copy-request" type="button" id="copy-request">Copy request</button></div><p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-<div class="form-fallback">No email app set up? Copy your request and paste it in a message, or email <a href="mailto:joe@joestechrepair.com">joe@joestechrepair.com</a> or <a href="sms:+16263442562">text Joe</a> instead.</div>
-<noscript>
-<p>To request a quote, please use the email, phone, or Instagram links on this page.</p>
-<style>.repair-form .form-actions{display:none}</style>
-</noscript>
-</form></section></main>
-<footer class="site-footer"><div class="wrap footer-main">
-<div>
-<a class="brand" href="index.html" aria-label="Joe’s Tech Repair">Joe’s Tech Repair</a><p>Baldwin Park &amp; the San Gabriel Valley</p>
-</div>
-<div class="footer-links">
-<a href="tel:+16263442562">(626) 344-2562</a><a href="mailto:joe@joestechrepair.com">joe@joestechrepair.com</a><a href="https://www.instagram.com/joetechrepair/" target="_blank" rel="noopener noreferrer">@joetechrepair on Instagram</a>
-</div>
-</div>
-<div class="wrap footer-bottom">
-<span>© <span data-year>2026</span> Joe’s Tech Repair</span><a href="contact.html">Get in touch to arrange a repair.</a>
-</div></footer>
+<header class="site-header">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" width="40" height="40" alt="">Joe’s Tech Repair</a>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="services.html">Services</a>
+      <a href="prices.html">Pricing</a>
+      <a href="about.html">About Joe</a>
+      <a href="portfolio.html">Portfolio</a>
+    </nav>
+    <a href="tel:+16263442562" class="nav-phone"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg>(626) 344-2562</a>
+    <a aria-current="page" href="contact.html" class="button nav-contact">Get a quote</a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden><span></span><span></span></button>
+  </div>
+</header>
+<main id="main" class="quote-page">
+  <div class="wrap quote-layout" id="booking">
+    <div class="quote-intro">
+      <p class="eyebrow">Contact Joe</p>
+      <h1>Get a quote.</h1>
+      <p class="lead">Tell me what you need repaired, cleaned or built. I’ll review the details and reply by email with pricing or any questions.</p>
+    </div>
+
+    <form id="repair-form" name="quote-request" method="POST" action="/" data-netlify="true"
+          netlify-honeypot="bot-field" aria-labelledby="quote-heading">
+      <input type="hidden" name="form-name" value="quote-request">
+      <input type="hidden" name="subject" value="New quote request | Joe’s Tech Repair">
+      <div hidden>
+        <label for="bot-field">Leave this field empty</label>
+        <input id="bot-field" name="bot-field" autocomplete="off" tabindex="-1">
+      </div>
+      <h2 id="quote-heading">Quote details</h2>
+      <p class="preview-note" id="preview-note" hidden>Local preview only. Requests here won’t be emailed.</p>
+      <fieldset id="request-fields">
+        <legend class="visually-hidden">Service and contact information</legend>
+        <div class="quote-field">
+          <label for="service">Service</label>
+          <select id="service" name="service">
+            <option>Not sure yet</option>
+            <option>Screen repair</option>
+            <option>Back glass replacement</option>
+            <option>Battery replacement</option>
+            <option>Charging port repair</option>
+            <option>Charging or diagnostics</option>
+            <option>Custom PC build</option>
+            <option>Device cleaning</option>
+            <option>Phone repair</option>
+            <option>Computer repair</option>
+            <option>Tablet repair</option>
+            <option>Console repair</option>
+            <option>Other device</option>
+            <option>Other service</option>
+          </select>
+        </div>
+        <div class="quote-field" id="device-field">
+          <label for="device">Device model</label>
+          <input id="device" name="device" placeholder="e.g. iPhone 13 or MacBook Air" maxlength="150">
+        </div>
+        <div class="quote-field" id="budget-field" hidden>
+          <label for="budget">Target budget (optional)</label>
+          <input id="budget" name="budget" placeholder="e.g. Around $1,200" maxlength="100" disabled>
+        </div>
+        <div class="quote-field" id="display-preference" hidden>
+          <label for="display">Display preference</label>
+          <select id="display" name="display" disabled>
+            <option>Help me choose</option>
+            <option>Budget</option>
+            <option>Standard</option>
+            <option>Premium</option>
+            <option>Original Apple</option>
+          </select>
+        </div>
+        <div class="quote-field">
+          <label for="issue">What do you need?</label>
+          <textarea id="issue" name="issue" rows="3" placeholder="Tell me what’s happening or what you’d like me to do." maxlength="2500" required></textarea>
+        </div>
+        <div class="customer-details">
+          <div class="quote-field">
+            <label for="customer-name">Your name</label>
+            <input type="text" id="customer-name" name="name" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="quote-field">
+            <label for="customer-phone">Phone (optional)</label>
+            <input type="tel" id="customer-phone" name="phone" autocomplete="tel" maxlength="32">
+          </div>
+          <div class="quote-field reply-email">
+            <label for="customer-email">Email for my reply</label>
+            <input type="email" id="customer-email" name="email" autocomplete="email" maxlength="254" required>
+          </div>
+        </div>
+        <p class="quote-help">Please leave out passwords and device passcodes.</p>
+        <button id="send-request" class="button" type="submit">
+          <span>Send quote request</span>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg>
+        </button>
+      </fieldset>
+      <p id="form-status" role="status"></p>
+    </form>
+    <section id="quote-confirmation" tabindex="-1" aria-labelledby="confirmation-title" hidden>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>
+      <h2 id="confirmation-title">Request received</h2>
+      <p>I’ll review your request and reply to the email address you provided.</p>
+      <button type="button" class="button secondary">Start another request</button>
+    </section>
+
+    <section class="quote-direct" aria-labelledby="direct-heading">
+      <h2 id="direct-heading">Reach me directly</h2>
+      <ul>
+        <li>
+          <a href="tel:+16263442562"><span>Call</span> (626) 344-2562</a>
+          <a href="sms:+16263442562" aria-label="Text (626) 344-2562">Text</a>
+        </li>
+        <li><a href="https://www.instagram.com/joetechrepair/" target="_blank" rel="noopener noreferrer"><span>Instagram</span> @joetechrepair</a></li>
+      </ul>
+      <p>Baldwin Park, CA · By appointment</p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/favicon.svg" width="40" height="40" alt="">Joe’s Tech Repair</a>
+        <p>Baldwin Park &amp; the San Gabriel Valley<br>Repairs by appointment</p>
+      </div>
+      <div class="footer-links">
+        <a href="services.html">Services</a><a href="prices.html">Pricing</a>
+        <a href="about.html">About Joe</a><a href="teardown.html">3D teardown</a>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+16263442562"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg>(626) 344-2562</a>
+        <a href="contact.html#repair-form"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Request a quote</a>
+        <a class="plain-link" href="https://www.instagram.com/joetechrepair/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#ig"/></svg>@joetechrepair</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> Joe’s Tech Repair</span><a href="portfolio.html">Engineering portfolio</a></div>
+  </div>
+</footer>
 </body>
 </html>

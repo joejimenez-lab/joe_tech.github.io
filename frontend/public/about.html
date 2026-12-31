@@ -1,43 +1,84 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14181d">
-<title>About Joe | Joe’s Tech Repair</title>
-<meta name="description" content="Meet Joe, the owner of Joe’s Tech Repair in Baldwin Park. Contact him directly for phone, computer, and electronics repairs.">
-<meta property="og:title" content="About Joe | Joe’s Tech Repair">
-<meta property="og:description" content="Meet Joe, the owner of Joe’s Tech Repair in Baldwin Park. Contact him directly for phone, computer, and electronics repairs.">
-<meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/repair.css?v=21">
-<script src="assets/js/repair.js?v=21" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>About Joe | Joe’s Tech Repair</title>
+  <meta name="description" content="I’m Joe Jimenez, a computer engineer and repair technician from Baldwin Park, CA. I’ve run Joe’s Tech Repair since 2016.">
+  <meta property="og:title" content="About Joe | Joe’s Tech Repair">
+  <meta property="og:description" content="I’m Joe Jimenez, a computer engineer and repair technician from Baldwin Park, CA. I’ve run Joe’s Tech Repair since 2016.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://joetechrepair.com/assets/images/hands-repair-full.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/repair.css?v=25">
+  <script src="assets/js/repair.js?v=26" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap nav-wrap">
-<a class="brand" href="index.html" aria-label="Joe’s Tech Repair">Joe’s Tech Repair</a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Main navigation"><a href="services.html">Services</a><a href="prices.html">Pricing</a><a href="about.html" aria-current="page">About Joe</a><a href="portfolio.html">Portfolio</a><a href="contact.html" class="button nav-contact">Get a quote</a></nav>
-</div></header>
-<main id="main"><section class="page-intro wrap"><h1>Hi, I’m Joe.</h1>
-<p class="lead">I repair phones, computers, and other electronics in Baldwin Park.</p></section><section class="wrap about-page"><div>
-<p>I grew up here and started Joe’s Tech Repair helping people with their phones, laptops, and game consoles.</p>
-<p>I run the business myself. When you message me about a repair, you’re talking to the person who will be working on it.</p>
-<p>I replace cracked screens and worn-out batteries. You can ask me about other problems too. Tell me what happened and I’ll let you know what I can do.</p>
-<h2>Getting your device to me</h2>
-<p>I’m based in Baldwin Park and serve the San Gabriel Valley. Contact me first so we can confirm availability and arrange your repair.</p>
-<a class="button" href="contact.html">Contact Joe</a>
-</div>
-<figure class=""><a href="assets/images/hands-repair-full.webp" class="photo-link" data-photo aria-label="Enlarge photo: Working on an iPhone display"><img src="assets/images/hands-repair-full.webp" alt="Joe working on an iPhone display" width="2200" height="1467" loading="lazy"><span class="photo-expand">View photo <span aria-hidden="true">→</span></span></a><figcaption>Working on an iPhone display</figcaption></figure></section></main>
-<footer class="site-footer"><div class="wrap footer-main">
-<div>
-<a class="brand" href="index.html" aria-label="Joe’s Tech Repair">Joe’s Tech Repair</a><p>Baldwin Park &amp; the San Gabriel Valley</p>
-</div>
-<div class="footer-links">
-<a href="tel:+16263442562">(626) 344-2562</a><a href="mailto:joe@joestechrepair.com">joe@joestechrepair.com</a><a href="https://www.instagram.com/joetechrepair/" target="_blank" rel="noopener noreferrer">@joetechrepair on Instagram</a>
-</div>
-</div>
-<div class="wrap footer-bottom">
-<span>© <span data-year>2026</span> Joe’s Tech Repair</span><a href="contact.html">Get in touch to arrange a repair.</a>
-</div></footer>
+<header class="site-header">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" width="40" height="40" alt="">Joe’s Tech Repair</a>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="services.html">Services</a>
+      <a href="prices.html">Pricing</a>
+      <a aria-current="page" href="about.html">About Joe</a>
+      <a href="portfolio.html">Portfolio</a>
+    </nav>
+    <a href="tel:+16263442562" class="nav-phone"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg>(626) 344-2562</a>
+    <a href="contact.html" class="button nav-contact">Get a quote</a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+  <section class="wrap about-intro">
+    <div>
+      <p class="eyebrow">About Joe</p>
+      <h1>Hi, I’m Joe.</h1>
+      <p class="lead">I grew up in Baldwin Park and started Joe’s Tech Repair in 2016. I still do every repair myself.</p>
+      <p>I’m also a computer engineer and a graduate researcher at Cal State LA, where I study how wildfires spread. At the bench, I work on everything from cracked phone screens to faults on the circuit board.</p>
+      <div class="button-row">
+        <a class="button" href="index.html#photos">See my repair photos<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+        <a class="plain-link" href="portfolio.html">Engineering portfolio</a>
+      </div>
+    </div>
+    <figure data-group="Tools"><a class="photo-link" data-photo href="assets/images/tool-roll.webp" aria-label="Enlarge tools on hand"><img src="assets/images/tool-roll.webp" width="1680" height="1120" fetchpriority="high" alt="Color-coded tools held in a black fabric case"><span class="enlarge"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#zoom"/></svg></span></a><figcaption>Tools on hand</figcaption></figure>
+  </section>
+  <section class="wrap about-more">
+    <figure><a class="photo-link" data-photo href="assets/images/iphone-inside-full.webp" aria-label="Enlarge inside an iphone"><img src="assets/images/iphone-inside-full.webp" width="2200" height="1467" loading="lazy" alt="Battery and logic board of an open iPhone on my workbench"><span class="enlarge"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#zoom"/></svg></span></a><figcaption>Inside an iPhone</figcaption></figure>
+    <div>
+      <h2>Bringing in your device</h2>
+      <p class="lead">I serve Baldwin Park and the San Gabriel Valley by appointment. We’ll agree on a time and place before you head over.</p>
+      <p>If you’re unsure which model you have, a photo of the device can help me identify it.</p>
+      <div class="button-row"><a class="plain-link" href="tel:+16263442562"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg>(626) 344-2562</a><a class="plain-link" href="https://www.instagram.com/joetechrepair/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#ig"/></svg>@joetechrepair</a></div>
+    </div>
+  </section>
+  <div class="wrap field-photos">
+    <figure data-group="Computers"><a class="photo-link" data-photo href="assets/images/desktop-ports.webp" aria-label="Enlarge desktop connections"><img src="assets/images/desktop-ports.webp" width="1680" height="1120" loading="lazy" alt="USB, network and audio ports on the edge of a motherboard"><span class="enlarge"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#zoom"/></svg></span></a><figcaption>Desktop connections</figcaption></figure>
+    <figure data-group="Tools"><a class="photo-link" data-photo href="assets/images/drivers.webp" aria-label="Enlarge precision drivers"><img src="assets/images/drivers.webp" width="1680" height="1120" loading="lazy" alt="Blue, yellow, purple and green drivers in my tool roll"><span class="enlarge"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#zoom"/></svg></span></a><figcaption>Precision drivers</figcaption></figure>
+    <figure data-group="Phones"><a class="photo-link" data-photo href="assets/images/battery.webp" aria-label="Enlarge inside the battery compartment"><img src="assets/images/battery.webp" width="1680" height="1120" loading="lazy" alt="An iPhone battery next to the exposed logic board"><span class="enlarge"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#zoom"/></svg></span></a><figcaption>Inside the battery compartment</figcaption></figure>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/favicon.svg" width="40" height="40" alt="">Joe’s Tech Repair</a>
+        <p>Baldwin Park &amp; the San Gabriel Valley<br>Repairs by appointment</p>
+      </div>
+      <div class="footer-links">
+        <a href="services.html">Services</a><a href="prices.html">Pricing</a>
+        <a href="about.html">About Joe</a><a href="teardown.html">3D teardown</a>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+16263442562"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg>(626) 344-2562</a>
+        <a href="contact.html#repair-form"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Request a quote</a>
+        <a class="plain-link" href="https://www.instagram.com/joetechrepair/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#ig"/></svg>@joetechrepair</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> Joe’s Tech Repair</span><a href="portfolio.html">Engineering portfolio</a></div>
+  </div>
+</footer>
 </body>
 </html>

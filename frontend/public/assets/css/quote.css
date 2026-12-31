@@ -1,0 +1,115 @@
+.quote-page { background: #f5f7fb; }
+.quote-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-rows: auto 1fr;
+  gap: clamp(36px, 4vw, 64px) clamp(36px, 7vw, 108px);
+  padding-block: clamp(40px, 6vw, 96px) clamp(64px, 8vw, 128px);
+}
+#booking, #repair-form { scroll-margin-top: 100px; }
+.quote-intro { padding-top: 12px; }
+.quote-intro h1 {
+  margin-block: 16px 22px;
+  font-size: clamp(3rem, 6vw, 5.75rem);
+  letter-spacing: -.065em;
+  line-height: 1.02;
+}
+.quote-intro .lead { max-width: 38ch; }
+.quote-direct { grid-column: 1; max-width: 460px; }
+.quote-direct h2 { font-size: 1.375rem; }
+.quote-direct ul { list-style: none; margin: 16px 0 20px; padding: 0; border-top: 1px solid var(--line); }
+.quote-direct li { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); }
+.quote-direct a {
+  display: flex;
+  align-items: baseline;
+  padding-block: 17px;
+  font-weight: 600;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+  letter-spacing: -.02em;
+}
+.quote-direct a:first-child { flex: 1; }
+.quote-direct a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.quote-direct a span { flex: 0 0 7rem; color: var(--ink); font-weight: 500; }
+.quote-direct p, .quote-help, #form-status { color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+#repair-form, #quote-confirmation {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: start;
+  background: white;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 44px #10285108;
+}
+#repair-form h2 { font-size: clamp(1.625rem, 2.25vw, 2rem); margin-bottom: 26px; }
+.quote-field + .quote-field { margin-top: 18px; }
+.quote-field label { display: block; margin-bottom: 8px; font-size: .9375rem; font-weight: 600; }
+.quote-field :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.45;
+  border: 1px solid #b9c4d3;
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+.quote-field :is(input, select, textarea):focus {
+  outline: 2px solid var(--blue);
+  outline-offset: -1px;
+  box-shadow: 0 0 0 4px #174bff12;
+}
+.quote-field ::placeholder { color: #647183; opacity: 1; }
+.quote-field textarea { resize: vertical; min-height: 100px; }
+.quote-field select { cursor: pointer; min-height: 49px; }
+.quote-help { margin-top: 22px; }
+#request-fields { padding: 0; border: 0; min-width: 0; margin: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.customer-details {
+  margin-top: 22px;
+  padding-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 14px;
+  border-top: 1px solid var(--line);
+}
+.customer-details .quote-field { margin: 0; }
+.reply-email { grid-column: 1/-1; }
+#send-request { margin-top: 14px; width: 100%; }
+#request-fields:disabled { opacity: .7; }
+#send-request:disabled { cursor: wait; transform: none; }
+.preview-note { margin: -10px 0 20px; font-size: .925rem; color: var(--muted); }
+#form-status:not(:empty) { margin-top: 16px; color: #a12626; }
+#quote-confirmation { text-align: center; }
+#quote-confirmation > .icon {
+  color: var(--blue);
+  width: 62px;
+  height: 62px;
+  padding: 14px;
+  background: #edf3ff;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+#quote-confirmation h2 { font-size: clamp(1.625rem, 2.25vw, 2rem); }
+#quote-confirmation p { margin: 12px auto 24px; color: var(--muted); max-width: 38ch; }
+#quote-confirmation:focus { outline: none; }
+
+@media (max-width: 850px) {
+  .quote-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; max-width: 640px; gap: 32px; }
+  #repair-form, #quote-confirmation { grid-area: auto; }
+  .quote-intro { padding: 0; }
+  .quote-intro h1 { margin-block: 12px 16px; }
+  .quote-intro .lead, .quote-direct { max-width: none; }
+}
+@media (max-width: 520px) {
+  #repair-form, #quote-confirmation { padding: 22px 18px; border-radius: 16px; }
+  .customer-details { grid-template-columns: 1fr; }
+  .quote-direct a span { flex-basis: 5.75rem; }
+}
+@media (max-width: 370px) {
+  .quote-direct a:first-child { flex-direction: column; gap: 3px; }
+  .quote-direct a span { flex-basis: auto; font-size: .875rem; }
+}
