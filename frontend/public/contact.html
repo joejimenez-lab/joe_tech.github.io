@@ -13,8 +13,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/repair.css?v=25">
-  <script src="assets/js/repair.js?v=26" defer></script>
-  <link rel="stylesheet" href="assets/css/quote.css?v=26">
+  <script src="assets/js/repair.js?v=27" defer></script>
+  <link rel="stylesheet" href="assets/css/quote.css?v=27">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,7 +43,7 @@
     <form id="repair-form" name="quote-request" method="POST" action="/" data-netlify="true"
           netlify-honeypot="bot-field" aria-labelledby="quote-heading">
       <input type="hidden" name="form-name" value="quote-request">
-      <input type="hidden" name="subject" value="New quote request | Joe’s Tech Repair">
+      <input type="hidden" name="subject" value="New quote request | Joe’s Tech Repair (%{submissionId})">
       <div hidden>
         <label for="bot-field">Leave this field empty</label>
         <input id="bot-field" name="bot-field" autocomplete="off" tabindex="-1">
@@ -91,7 +91,8 @@
         </div>
         <div class="quote-field">
           <label for="issue">What do you need?</label>
-          <textarea id="issue" name="issue" rows="3" placeholder="Tell me what’s happening or what you’d like me to do." maxlength="2500" required></textarea>
+          <p id="issue-topic" hidden></p>
+          <textarea id="issue" name="issue" rows="3" placeholder="For example, my phone only charges when I hold the cable at an angle." maxlength="2500" required></textarea>
         </div>
         <div class="customer-details">
           <div class="quote-field">
@@ -107,18 +108,20 @@
             <input type="email" id="customer-email" name="email" autocomplete="email" maxlength="254" required>
           </div>
         </div>
-        <p class="quote-help">Please leave out passwords and device passcodes.</p>
+        <p class="quote-help">Double-check your email so I can reply. Please leave out passwords and passcodes.</p>
         <button id="send-request" class="button" type="submit">
           <span>Send quote request</span>
           <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg>
         </button>
       </fieldset>
       <p id="form-status" role="status"></p>
+      <button id="clear-autofill" type="button" class="plain-link" hidden>Clear the extra field</button>
     </form>
     <section id="quote-confirmation" tabindex="-1" aria-labelledby="confirmation-title" hidden>
       <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>
       <h2 id="confirmation-title">Request received</h2>
-      <p>I’ll review your request and reply to the email address you provided.</p>
+      <p>I’ll reply to <strong id="reply-address">the email address you provided</strong>.</p>
+      <p class="follow-up">If you don’t hear back, <a href="tel:+16263442562">call (626) 344-2562</a> and mention your quote.</p>
       <button type="button" class="button secondary">Start another request</button>
     </section>
 

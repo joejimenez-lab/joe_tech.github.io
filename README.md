@@ -25,7 +25,11 @@ The contact page uses [Netlify Forms](https://docs.netlify.com/manage/forms/setu
 
 When changing the recipient, verify that the destination mailbox can receive email and that the domain has the mail provider’s [MX records](https://docs.netlify.com/manage/domains/configure-domains/dns-records/). If Netlify shows the recipient as pending, the mailbox owner needs to confirm the notification using the link in Netlify’s email.
 
-After a Netlify deployment, check that `quote-request` appears under Forms. Review both verified and spam submissions there when investigating a missing email. The standalone GitHub Pages copy cannot process form submissions. The older backend and SMTP variables are unused by this form.
+After a Netlify deployment, check that `quote-request` appears under Forms. Keep the `%{submissionId}` placeholder in the email subject so separate quotes have distinct conversation subjects. The GitHub Pages contact page sends visitors to the Netlify-hosted form because the static copy cannot process submissions. The older backend and SMTP variables are unused by this form.
+
+### Recovering a missing quote
+
+Netlify [sends email for verified submissions](https://docs.netlify.com/manage/forms/notifications/). A successful POST alone does not confirm delivery. In the project dashboard, open **Forms → quote-request** and switch from **Verified submissions** to **Spam submissions**. Select only requests you recognize as genuine and choose **Mark as verified**. Check Gmail for the notification and follow up from the saved details if needed. Keep the [spam filter](https://docs.netlify.com/manage/forms/spam-filters/) enabled. When checking programmatically, use the [spam submissions endpoint](https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#get-spam-submissions) with `state=spam`. A normal submissions query returns only verified requests.
 
 Repair photographs are local WebP files in `frontend/public/assets/images`. The homepage uses `open-phone.webp` and `devices.webp` as illustrations. The repair gallery features photos from Joe’s workbench. DM Sans and Caveat are served locally with their licenses in `frontend/public/assets/fonts`.
 

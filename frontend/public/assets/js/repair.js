@@ -73,21 +73,35 @@ if (options && typeof options.showModal === 'function') {
 }
 
 const form = document.getElementById('repair-form');
-if (form) {
+if (form && location.hostname === 'joejimenez-lab.github.io') {
+  // Only the Netlify deployment receives quotes. Carry service choices across, never customer details.
+  const target = new URL('https://joetechrepair.com/contact#repair-form');
+  const choices = new URLSearchParams(location.search);
+  for (const key of ['repair', 'issue', 'display']) {
+    if (choices.has(key)) target.searchParams.set(key, choices.get(key));
+  }
+  location.replace(target.href);
+} else if (form) {
   const { device, service, display, issue, budget } = form.elements;
   const deviceGroup = document.getElementById('device-field');
   const budgetGroup = document.getElementById('budget-field');
   const issueLabel = form.querySelector('label[for="issue"]');
+  const topic = document.getElementById('issue-topic');
+  const clearAutofill = document.getElementById('clear-autofill');
   const defaultLabel = issueLabel.textContent;
   const defaultPlaceholder = issue.placeholder;
   const displayGroup = document.getElementById('display-preference');
   const status = document.getElementById('form-status');
   const fields = document.getElementById('request-fields');
-  const sendLabel = document.querySelector('#send-request span');
+  const sendButton = document.getElementById('send-request');
+  const sendLabel = sendButton.querySelector('span');
   const confirmation = document.getElementById('quote-confirmation');
+  const replyAddress = document.getElementById('reply-address');
+  const followUp = confirmation.querySelector('.follow-up');
   const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   if (preview) {
     document.getElementById('preview-note').hidden = false;
+    followUp.hidden = true;
     confirmation.querySelector('h2').textContent = 'Preview complete';
     confirmation.querySelector('p').textContent = 'The local form passed validation. No email was sent.';
   }
@@ -106,21 +120,45 @@ if (form) {
     issueLabel.textContent = building ? 'What will you use the PC for?' :
       cleaning ? 'What would you like cleaned?' : defaultLabel;
     issue.placeholder = building ? 'Tell me which games or apps you use and any parts you already have.' :
-      cleaning ? 'For example, the vents and fans in my laptop are dusty.' : defaultPlaceholder;
+      cleaning ? 'For example, the vents and fans in my laptop are dusty.' :
+      topic.hidden ? defaultPlaceholder : 'What have you noticed, or what would you like me to change?';
   }
   selectOption(service, params.get('repair'));
-  const suggestedIssue = params.get('issue')?.slice(0, issue.maxLength);
-  if (suggestedIssue && !issue.value) issue.value = suggestedIssue;
+  // Keep the service topic visible without counting it as a customer's own description.
+  const topics = {
+    'Computer repair': ['Screen or keyboard', 'Battery or power', 'Storage or memory upgrade'],
+    'Tablet repair': ['Screen or touch issues'],
+    'Console repair': ['Power or overheating', 'Connection problems']
+  };
+  const selectedTopic = params.get('issue');
+  if (topics[service.value]?.includes(selectedTopic)) {
+    topic.textContent = selectedTopic;
+    topic.hidden = false;
+    issue.setAttribute('aria-describedby', topic.id);
+  }
   updateService();
   if (!display.disabled) selectOption(display, params.get('display'));
-  service.addEventListener('change', () => {
-    if (issue.value === suggestedIssue) issue.value = '';
+  function resetTopic() {
+    topic.hidden = true;
+    issue.removeAttribute('aria-describedby');
     updateService();
-  });
+  }
+  service.addEventListener('change', resetTopic);
   form.addEventListener('input', event => {
     event.target.setCustomValidity('');
-    status.textContent = '';
+    if (clearAutofill.hidden) status.textContent = '';
   });
+  clearAutofill.addEventListener('click', () => {
+    form.elements.namedItem('bot-field').value = '';
+    clearAutofill.hidden = true;
+    status.textContent = '';
+    sendButton.focus();
+  });
+
+  function showDeliveryProblem(message) {
+    const phone = followUp.querySelector('a').cloneNode(true);
+    status.replaceChildren(message + ' You can also ', phone, '.');
+  }
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -136,11 +174,14 @@ if (form) {
     // Capture the active fields before disabling the controls during the request.
     const body = new URLSearchParams(new FormData(form));
     body.set('form-name', form.getAttribute('name'));
+    if (!topic.hidden) body.set('issue', topic.textContent + '\n' + issue.value);
     if (body.get('bot-field')) {
-      status.textContent = 'Please reload the page and try again.';
+      showDeliveryProblem('Your request wasn’t sent. Autofill may have filled an extra field. Clear it and try again.');
+      clearAutofill.hidden = false;
       return;
     }
 
+    clearAutofill.hidden = true;
     fields.disabled = true;
     form.setAttribute('aria-busy', 'true');
     status.textContent = '';
@@ -155,13 +196,14 @@ if (form) {
         signal: controller.signal
       });
       if (!response.ok) throw new Error('Quote submission failed');
+      if (!preview) replyAddress.textContent = body.get('email');
       form.reset();
-      updateService();
+      resetTopic();
       form.hidden = true;
       confirmation.hidden = false;
       confirmation.focus();
     } catch {
-      status.textContent = 'We couldn’t confirm your request. Your details are still here. Please try again or call (626) 344-2562.';
+      showDeliveryProblem('We couldn’t confirm your request. Your details are still here for another try.');
     } finally {
       clearTimeout(timeout);
       fields.disabled = false;
@@ -171,6 +213,7 @@ if (form) {
   });
   confirmation.querySelector('button').addEventListener('click', () => {
     confirmation.hidden = true;
+    replyAddress.textContent = '';
     form.hidden = false;
     service.focus();
   });

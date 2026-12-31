@@ -77,13 +77,17 @@ def validate_quote_form(page):
     if (form.get('name') != 'quote-request' or form.get('method', '').lower() != 'post'
             or form.get('data-netlify') != 'true' or form.get('netlify-honeypot') != 'bot-field'):
         raise ValueError('Invalid Netlify quote form configuration in contact.html')
-    expected = {'form-name', 'bot-field', 'name', 'email', 'phone', 'service', 'device', 'budget', 'display', 'issue'}
+    expected = {'form-name', 'subject', 'bot-field', 'name', 'email', 'phone', 'service', 'device', 'budget', 'display', 'issue'}
     missing = expected.difference(fields)
     if missing:
         raise ValueError(f'Missing quote fields in contact.html: {", ".join(sorted(missing))}')
     if (fields['form-name'].get('type') != 'hidden' or fields['form-name'].get('value') != form['name']
             or 'disabled' in fields['form-name'] or 'disabled' in fields['bot-field']):
         raise ValueError('Invalid Netlify form name or honeypot field in contact.html')
+    subject = fields['subject']
+    if (subject.get('type') != 'hidden' or 'disabled' in subject
+            or '%{submissionId}' not in subject.get('value', '')):
+        raise ValueError('Use a unique Netlify submission ID in the quote email subject')
     if (fields['email'].get('type') != 'email' or 'required' in fields['phone']
             or any('required' not in fields[key] or 'disabled' in fields[key] for key in ('name', 'email'))):
         raise ValueError('Quotes require a name and email, with an optional phone number')
